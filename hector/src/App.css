@@ -1,0 +1,694 @@
+/* Estilos base de toda la página: fondo, color general y tipografía retro */
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 45%, #16213e 100%);
+  color: #f5f5f5;
+  font-family: 'PixelPurl', 'Courier New', monospace;
+  font-size: 1.25em;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255, 0, 150, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(0, 255, 255, 0.1) 0%, transparent 50%);
+}
+
+@font-face {
+  font-family: 'PixelPurl';
+  src: url('Pixelpurl-0vBPP.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Encabezado principal con efecto arcade */
+header {
+  text-align: center;
+  padding: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.3));
+  border-bottom: 4px solid #ff6b6b;
+  box-shadow: inset 0 -4px 0 rgba(255, 107, 107, 0.5);
+  position: relative;
+}
+
+.page-logo {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  border: 3px solid #000;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Botón fijo para abrir el carrito */
+#view-cart {
+  display: inline-block;
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 2000;
+  background: linear-gradient(45deg, #ffd93d, #ff6b6b);
+  color: #000;
+  text-decoration: none;
+  border: 3px solid #000;
+  padding: 12px 24px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+#view-cart:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+}
+
+/* Título y subtítulo del encabezado */
+header h1 {
+  font-size: 3.4em;
+  color: #ffe66d;
+  text-shadow: 3px 3px 0 #ff6b6b, 0 0 20px rgba(255, 230, 109, 0.8);
+}
+
+header p {
+  font-size: 1.75em;
+  color: #ffffff;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+/* Enlaces de acción del encabezado */
+.header-actions{display:inline-flex;gap:12px;align-items:center}
+
+@media (max-width:720px){
+  .header-actions{width:100%;justify-content:flex-start}
+}
+
+/* Botón fijo de crear cuenta para mantenerlo visible siempre */
+#create-account-btn{
+  /* fixed like the cart: follows while scrolling */
+  position: fixed;
+  top: 72px; /* below the cart button */
+  right: 18px; /* align to the cart's right edge */
+  z-index: 2100;
+  background: linear-gradient(45deg, #ffd93d 0%, #ff6b6b 100%);
+  color: #000;
+  border: 3px solid #000;
+  padding: 10px 18px;
+  font-weight: 800;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+}
+
+@media (max-width:720px){
+  #create-account-btn{ position: static; right: auto; top: auto; transform: none; }
+}
+
+/* Mensaje temporal de bienvenida cuando inicia sesión o se registra */
+#welcome-temp{
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  background: linear-gradient(180deg,#071022,#15304e);
+  color: #fffdf0;
+  padding: 28px 42px;
+  border-radius: 16px;
+  border: 3px solid rgba(255,230,109,0.95);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.7);
+  z-index: 4000;
+  font-weight: 900;
+  font-size: 1.6rem; /* letra más grande */
+  opacity: 1;
+  transition: opacity .35s ease, transform .25s ease;
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* Etiqueta con el nombre del usuario junto al logo */
+#user-name-badge{
+  position: fixed;
+  top: 22px;
+  left: 18px;
+  z-index: 2200;
+  background: linear-gradient(135deg,#11998e 0%,#38ef7d 50%,#b7ff8f 100%);
+  color: #022;
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 2px solid rgba(0,0,0,0.85);
+  font-weight: 900;
+  font-size: 1.18rem;
+  min-width: 160px;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+/* Variante roja para indicar cierre de sesión */
+#user-name-badge.logout{
+  background: linear-gradient(135deg,#ff5858 0%,#ff416c 50%,#ff7b7b 100%);
+  color: #fff;
+  border: 1px solid rgba(0,0,0,0.14);
+}
+
+/* Versión compacta del badge cuando se muestra dentro del encabezado */
+.header-left #user-name-badge{
+  position: static;
+  margin-top: 6px;
+  left: auto;
+  top: auto;
+  background: linear-gradient(135deg,#11998e 0%,#38ef7d 50%,#b7ff8f 100%);
+  color: #022;
+  padding: 6px 10px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+  display: inline-block;
+  font-weight: 700;
+}
+
+.header-left #user-name-badge.logout{
+  background: linear-gradient(135deg,#ff5858 0%,#ff416c 50%,#ff7b7b 100%);
+  color: #fff;
+}
+
+/* Estilo rojo del botón cuando pasa a modo cerrar sesión */
+#create-account-btn.logout-btn,
+.logout-btn{
+  background: linear-gradient(135deg,#ff5858 0%,#ff416c 50%,#ff7b7b 100%);
+  color: #fff !important;
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 8px 12px;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+#user-name-badge:hover{ transform: translateY(-2px); box-shadow: 0 18px 42px rgba(0,0,0,0.6); }
+
+/* Menú de navegación principal centrado */
+nav {
+  text-align: center;
+  margin: 20px 0;
+}
+
+nav a {
+  font-size: 1.35em;
+  margin: 0 12px;
+  color: #39ff14;
+  text-decoration: none;
+  padding: 10px 16px;
+  border: 2px solid rgba(57, 255, 20, 0.5);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+nav a:hover {
+  border-color: #39ff14;
+  background: rgba(57, 255, 20, 0.2);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+/* Bloque visual común para todas las secciones */
+section {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 4px solid #ff6b6b;
+  box-shadow: 0 0 30px rgba(255, 107, 107, 0.3);
+  border-radius: 18px;
+}
+
+section h2 {
+  font-size: 2.4em;
+  text-align: center;
+  color: #ffe66d;
+  text-shadow: 2px 2px 0 #ff6b6b, 0 0 15px rgba(255, 230, 109, 0.7);
+}
+
+section h3 {
+  font-size: 1.6em;
+  color: #a8e6cf;
+}
+
+section p,
+section li {
+  line-height: 1.7;
+  font-size: 1.2em;
+  margin-bottom: 1em;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#about-section p {
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+  align-items: stretch;
+}
+
+.product-card {
+  background: rgba(0, 0, 0, 0.6);
+  border: 3px solid #000;
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.product-card img {
+  display: block;
+  margin: 0 auto 16px;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Fila de botones para cambiar de categoría */
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.category-buttons button {
+  min-width: 120px;
+  padding: 10px 16px;
+}
+
+.category-buttons button.active {
+  background: linear-gradient(180deg, #ffe66d 0%, #ff6b6b 100%);
+  border-color: #ffe66d;
+  color: #0a0a0a;
+  box-shadow: 0 0 15px rgba(255, 230, 109, 0.6);
+}
+
+/* Presentación de la sección “Quiénes Somos” */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.about-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+.about-header img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.about-text {
+  max-width: 800px;
+  text-align: center;
+}
+
+/* Botones generales con estética arcade */
+button {
+  background: linear-gradient(180deg, #39ff14 0%, #2ecc71 100%);
+  border: 3px solid #ffe66d;
+  border-radius: 12px;
+  padding: 14px 26px;
+  color: #0a0a0a;
+  font-family: 'PixelPurl', 'Courier New', monospace;
+  font-size: 1.15em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.7);
+  background: linear-gradient(180deg, #ffe66d 0%, #ff6b6b 100%);
+  color: #ffffff;
+}
+
+button:active {
+  transform: scale(0.95);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Ventana modal de compra */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+/* Contenido interno del modal */
+.modal-content {
+  background: linear-gradient(45deg, #2c3e50, #34495e);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  border: 3px solid #ffe66d;
+}
+
+.modal-content h2 {
+  color: #ffe66d;
+  margin-bottom: 20px;
+  font-family: 'PixelPurl', 'Courier New', monospace;
+}
+
+#modal-info {
+  color: #ecf0f1;
+  text-align: left;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+#modal-history {
+  color: #ecf0f1;
+  text-align: left;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+#modal-history.hidden {
+  display: none;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 10px;
+  color: #ecf0f1;
+  font-weight: bold;
+}
+
+.modal-content textarea {
+  width: 100%;
+  height: 100px;
+  padding: 10px;
+  border: 2px solid #ffe66d;
+  border-radius: 8px;
+  background: #34495e;
+  color: #ecf0f1;
+  font-family: 'Courier New', monospace;
+  resize: vertical;
+  margin-bottom: 20px;
+}
+
+.modal-content textarea::placeholder {
+  color: #bdc3c7;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  max-width: 150px;
+}
+
+/* Datos de contacto visibles en la sección de soporte */
+.contact-info {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-info p {
+  margin: 20px 0;
+  font-size: 22px;
+  color: #ecf0f1;
+  border: 2px solid #000;
+  border-radius: 10px;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.contact-info strong {
+  color: #ffe66d;
+}
+
+/* Área para puntuar la tienda */
+.rate-box {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 24px;
+  border: 3px solid #000;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.rate-box p {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.rate-stars {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rate-stars button {
+  font-size: 34px;
+  padding: 6px 14px;
+  min-width: 54px;
+}
+
+.rate-stars button.filled {
+  color: #ffd93d;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.rate-message {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffe66d;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Vista del carrito y resumen de compra */
+#cart-section {
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+#cart-section h2 {
+  text-align: center;
+  color: #ffe66d;
+  font-size: 2.5em;
+  margin-bottom: 30px;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.cart-total {
+  text-align: center;
+  font-size: 2em;
+  color: #ffe66d;
+  margin: 25px 0 10px;
+  font-weight: bold;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.cart-empty-message {
+  text-align: center;
+  font-size: 24px;
+  color: #ecf0f1;
+  border: 3px solid #000;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 20px auto;
+  max-width: 420px;
+  background: rgba(0, 0, 0, 0.55);
+  text-shadow: 1px 1px 0 #000;
+}
+
+.cart-actions button {
+  min-width: 200px;
+}
+
+.cart-item-image {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.payment-methods {
+  max-width: 620px;
+  margin: 24px auto 0;
+  padding: 18px 20px;
+  border: 3px solid #000;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.payment-methods h3 {
+  color: #ffe66d;
+  margin-bottom: 14px;
+  font-size: 1.6em;
+}
+
+.payment-options {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  margin: 10px 0 18px;
+}
+
+.payment-options label {
+  color: #ecf0f1;
+  font-size: 18px;
+}
+
+.payment-options input {
+  margin-right: 8px;
+}
+
+.payment-note {
+  color: #ffe66d;
+  font-weight: bold;
+  margin: 8px 0 14px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+#confirm-payment-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Pie de página con cierre visual del sitio */
+footer {
+  max-width: 1100px;
+  margin: 30px auto 20px;
+  padding: 18px 22px;
+  text-align: center;
+  color: #ecf0f1;
+  background: rgba(0, 0, 0, 0.65);
+  border: 3px solid #000;
+  border-radius: 14px;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
+  font-size: 18px;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Animaciones de desplazamiento para el carrusel de promociones */
+@keyframes slideInFromRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutToLeft {
+  from { transform: translateX(0); opacity: 1; }
+  to   { transform: translateX(-30%); opacity: 0; }
+}
+
+@keyframes slideInFromLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutToRight {
+  from { transform: translateX(0); opacity: 1; }
+  to   { transform: translateX(30%); opacity: 0; }
+}
+
+.promo-slide { will-change: transform, opacity; }
+.slide-in-right { animation: slideInFromRight 0.55s cubic-bezier(.22,.9,.35,1) forwards; }
+.slide-out-left { animation: slideOutToLeft 0.45s cubic-bezier(.22,.9,.35,1) forwards; }
+.slide-in-left { animation: slideInFromLeft 0.55s cubic-bezier(.22,.9,.35,1) forwards; }
+.slide-out-right { animation: slideOutToRight 0.45s cubic-bezier(.22,.9,.35,1) forwards; }
+
+/* Ensure active slide shown if JS not available */
+.promo-slide:not(.active) { pointer-events: none; }
+
+/* La imagen permanece estática mientras la diapositiva está activa.
+   Cuando la diapositiva sale hacia la izquierda, animamos la imagen
+   recorriendo la pantalla hacia la izquierda para simular que se "corre". */
+@keyframes promoImageSlideLeft {
+  0% { transform: translateX(0); }
+ 100% { transform: translateX(-100%); }
+}
+
+.promo-slide.slide-out-left img {
+  animation: promoImageSlideLeft 0.9s ease forwards;
+  will-change: transform;
+}
+
+/* Entrada desde la derecha: la imagen se desplaza hacia el centro al aparecer */
+@keyframes promoImageEnterFromRight {
+  0% { transform: translateX(100%); }
+ 100% { transform: translateX(0); }
+}
+
+.promo-slide.slide-in-right img {
+  animation: promoImageEnterFromRight 0.9s ease forwards;
+  will-change: transform;
+}
+
+/* Entrada desde la izquierda: imagen entra desde la izquierda hacia el centro */
+@keyframes promoImageEnterFromLeft {
+  0% { transform: translateX(-100%); }
+ 100% { transform: translateX(0); }
+}
+
+.promo-slide.slide-in-left img {
+  animation: promoImageEnterFromLeft 0.9s ease forwards;
+  will-change: transform;
+}
+
+
+
